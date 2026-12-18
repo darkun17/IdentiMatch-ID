@@ -1,0 +1,11 @@
+# Integración opcional APEX + n8n
+
+El demo local NO necesita APEX ni n8n. Estos archivos son plantillas de integración no ejecutadas en la infraestructura UTPL. El workflow original no fue suministrado.
+
+1. Desplegar el servicio en un entorno aislado de pruebas, con HTTPS, autenticación de acceso al sitio, proxy con límites de tamaño y sin logging de cuerpos, URL de sesiones ni cookies. No publicar `run.py` directamente en Internet. Mantener un único worker: el almacenamiento de sesiones está en memoria del proceso.
+2. Configurar `.env`: `APEX_ORIGIN=https://origen-apex-exacto` (sin barra final) e `INTEGRATION_TOKEN` con secreto fuerte. El proxy debe mantener el Host y permitir cámara en iframe. El documento APEX debe delegar `camera` al origen del demo en Permissions-Policy si usa una política restrictiva. No habilitar CORS abierto.
+3. Importar `n8n/identity-result.workflow.json`. Configurar credencial Header Auth del Webhook (secreto independiente), y en HTTP Request otra credencial Header Auth con `Authorization: Bearer <INTEGRATION_TOKEN>`. Sustituir `https://DEMO_HOST`. Verificar las políticas de guardado de ejecuciones; no usar pin data ni copiar resultados en pruebas con personas reales.
+4. Crear una página APEX de demo, región Static Content con `apex/region.html`. Sustituir host en HTML y JS. Agregar `listener.js` en Execute when Page Loads. Crear el AJAX Callback `VALIDAR_LIVENESS_N8N` usando el SQL incluido y sustituir URL. Configurar credencial APEX de tipo cabecera HTTP con el nombre y valor acordado en n8n, ACL y wallet TLS.
+5. Al finalizar, el iframe notifica únicamente el ID de sesión al origen APEX. El proceso PL/SQL consulta n8n y n8n consulta al backend con credencial. No se envían fotos a APEX/n8n. El resultado expira y se borra al limpiar la sesión; no cerrar el iframe antes de la consulta.
+
+Importante: esto NO vincula el resultado a una cuenta institucional o una oportunidad. Para producción se requiere vincular el desafío a una sesión autenticada de servidor, un identificador de transacción y un resultado consumible una sola vez, implementar autenticación/autoridad documental, PAD evaluado, calibración y protección contra inyección/replay. No usar `validado` de este demo para aprobar una matrícula, liberar una cuenta o autorizar una operación. El SQL es una propuesta, no se ha compilado en Oracle.

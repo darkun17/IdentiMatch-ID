@@ -1,0 +1,46 @@
+<div id="panelLiveness" class="lv-panel">
+    <h2>Verificación de identidad</h2>
+    <p id="instruccionLiveness">
+        Presiona Iniciar verificación para activar la cámara.
+    </p>
+    <div class="contenedor-camara">
+        <video id="videoCamara"
+               autoplay
+               muted
+               playsinline>
+        </video>
+        <div id="guiaRostro"
+             class="guia-rostro">
+        </div>
+        <div id="guiaCedula"
+             class="guia-cedula"
+             style="display:none;">
+            Coloca aquí tu cédula
+        </div>
+        <div id="contadorCaptura"></div>
+    </div>
+    <canvas id="canvasCaptura"
+            style="display:none;">
+    </canvas>
+    <p id="progresoLiveness">Paso 0 de 5</p>
+    <div class="lv-acciones">
+        <button type="button"
+                id="btnIniciarLiveness"
+                class="t-Button">
+            Iniciar verificación
+        </button>
+        <button type="button"
+                id="btnCapturarCedula"
+                class="t-Button t-Button--hot"
+                style="display:none;">
+            Capturar rostro y cédula
+        </button>
+        <button type="button"
+                id="btnValidar"
+                class="t-Button t-Button--hot"
+                disabled>
+            Validar identidad
+        </button>
+    </div>
+    <p id="resultadoLiveness"></p>
+</div>

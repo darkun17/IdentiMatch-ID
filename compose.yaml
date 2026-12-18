@@ -1,0 +1,18 @@
+services:
+  identity:
+    build: .
+    image: utpl-identity-demo:3.6
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      ENGINE_POOL_SIZE: "${ENGINE_POOL_SIZE:-2}"
+    volumes:
+      - ./models:/app/models:ro
+    restart: unless-stopped

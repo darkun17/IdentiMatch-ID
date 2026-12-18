@@ -1,0 +1,87 @@
+{
+  "name": "UTPL - Consultar resultado biometrico DEMO",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "utpl-identity-result",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "e5a01847-3a2a-40c3-bd0a-6e41aa7189af",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "2a536b17-bb0e-41f1-946f-9a32a0be3db8"
+    },
+    {
+      "parameters": {
+        "jsCode": "const id = $json.body?.sessionId; if(typeof id !== 'string' || !/^[A-Za-z0-9_-]{32}$/.test(id)) throw new Error('SESSION_INVALID'); return [{json:{sessionId:id}}];"
+      },
+      "id": "a5e5c14a-b156-48a8-b738-00e5e01fc7ec",
+      "name": "Validar solicitud",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://DEMO_HOST/api/v1/sessions/' + $json.sessionId + '/result' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "7da29388-09c8-49e7-adb2-1e25202ffbf5",
+      "name": "Consultar resultado",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validar solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar solicitud": {
+      "main": [
+        [
+          {
+            "node": "Consultar resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}
